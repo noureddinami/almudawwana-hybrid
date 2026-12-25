@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">المدوّنة</string>
+    <string name="title_activity_main">المدوّنة</string>
+    <string name="package_name">com.modawanamaroc.app</string>
+    <string name="custom_url_scheme">com.modawanamaroc.app</string>
+</resources>

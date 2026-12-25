@@ -1,0 +1,28 @@
+name: Paquets de synchro
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: { group: pages, cancel-in-progress: false }
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node scripts/build-sync-packages.mjs
+        env:
+          SYNC_SIGNING_KEY: ${{ secrets.SYNC_SIGNING_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: sync-out }
+      - uses: actions/deploy-pages@v4

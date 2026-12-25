@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Tokens repris de la PWA (app/globals.css) */
+@theme {
+  --color-brand: #2152cc;
+  --font-amiri: 'Amiri', 'Times New Roman', serif;
+  --font-naskh: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-kufi: 'Reem Kufi', serif;
+  --animate-slide-up: slide-up 0.35s ease-out;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splash-logo {
+  from { opacity: 0; transform: scale(0.7) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes splash-text {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hide scrollbar for carousel */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Mobile-first : aspect natif ───────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* Overscroll natif iOS */
+  overscroll-behavior-y: none;
+}
+
+/* Police par défaut : Noto Naskh (UI) */
+body {
+  font-family: var(--font-naskh);
+  /* Safe area pour les encoches (iPhone X+) */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  /* Empêcher le bounce Safari */
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Padding bottom pour la bottom nav mobile (56px = h-14) */
+@media (max-width: 639px) {
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Touch targets minimum 44px sur mobile */
+@media (max-width: 639px) {
+  a, button, [role="button"], select, input[type="submit"] {
+    min-height: 44px;
+  }
+  /* Empêcher le highlight bleu/gris au tap */
+  * { -webkit-tap-highlight-color: transparent; }
+}
+
+/* Feedback tactile actif sur boutons et liens (mobile) */
+@media (max-width: 639px) {
+  a:active, button:active, [role="button"]:active {
+    transform: scale(0.97);
+    opacity: 0.85;
+  }
+}
+
+/* ── Classes utilitaires ────────────────────────────────────── */
+
+/* Logo, titres principaux de pages */
+.font-kufi {
+  font-family: var(--font-kufi);
+}
+
+/* Corps d'articles juridiques */
+.font-amiri {
+  font-family: var(--font-amiri);
+}
+
+/* Texte arabe : ligne haute, lisible */
+.text-arabic {
+  font-family: var(--font-amiri);
+  line-height: 2.2;
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+}
+
+/* Sur mobile, augmenter la lisibilité */
+@media (max-width: 639px) {
+  .text-arabic {
+    line-height: 2.4;
+    font-size: 1rem;
+  }
+}
+
+/* ── Scrollbar discrète (desktop uniquement) ──────────────── */
+@media (min-width: 640px) {
+  ::-webkit-scrollbar          { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track    { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb    { background: #cbd5e1; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
+
+/* ── Sélection de texte ─────────────────────────────────────── */
+::selection {
+  background: #bfdbfe;
+  color: #1e3a5f;
+}
+
+/* ── Transitions globales ───────────────────────────────────── */
+a, button { transition: color 0.15s, background-color 0.15s, border-color 0.15s, transform 0.1s; }
+

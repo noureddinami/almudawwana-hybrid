@@ -1,0 +1,11 @@
+node_modules
+dist
+android/app/build
+*.jks
+keystore.properties
+credentials.json
+*.pem
+.env*
+*.log
+sync-out
+*.tsbuildinfo
