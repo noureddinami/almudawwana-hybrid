@@ -69,6 +69,9 @@ export default function CodePage() {
             {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : state.pinned ? <Check className="w-4 h-4" /> : <Download className="w-4 h-4" />}
             {state.pinned ? 'محفوظ دون إنترنت' : 'حفظ للقراءة دون إنترنت'}
           </button>
+          <Link to={`/search?code=${code.id}`} className="flex items-center gap-1.5 text-sm bg-slate-100 px-3 py-2.5 rounded-xl">
+            بحث في هذا القانون
+          </Link>
           {code.source_url && (
             <a href={code.source_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm bg-slate-100 px-3 py-2.5 rounded-xl">
               النص الرسمي <ExternalLink className="w-3.5 h-3.5" />

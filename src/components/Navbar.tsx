@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Search, Menu, X, FilePlus2, Mail, BookOpen, Gavel } from 'lucide-react';
-import { SITE_URL } from '../config';
 
-/** Les liens « external » ouvrent le site dans le navigateur (formulaires hors application). */
+
+
 const NAV_LINKS = [
   { href: '/',                          label: 'الرئيسية',            external: false },
   { href: '/about',                     label: 'حول المدوّنة',          external: false },
   { href: '/codes',                     label: 'النصوص القانونية',    external: false },
   { href: '/jurisprudence',             label: 'الاجتهاد القضائي',    external: false },
-  { href: `${SITE_URL}/request-code`,   label: 'طلب إضافة نص قانوني', external: true  },
-  { href: `${SITE_URL}/contact`,        label: 'تواصل معنا',          external: true  },
+  { href: '/request-code',               label: 'طلب إضافة نص قانوني', external: false },
+  { href: '/contact',                    label: 'تواصل معنا',          external: false },
 ];
 
 // ── Styles des liens mis en valeur ────────────────────────────────────────────
@@ -68,7 +68,7 @@ export default function Navbar() {
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
     if (!searchQ.trim()) return;
-    navigate(`/codes?q=${encodeURIComponent(searchQ.trim())}`);
+    navigate(`/search?q=${encodeURIComponent(searchQ.trim())}`);
     setSearchQ('');
     setMenuOpen(false);
   };

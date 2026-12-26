@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { FileText, ChevronLeft, Search, X, BookOpen } from 'lucide-react';
 import { COLOR_PALETTE, FALLBACK_PALETTE, getTypeIcon } from '../lib/codeTypeUtils';
+import { matches } from '../lib/search-text';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -96,13 +97,7 @@ export default function CodesGrid({
     let list = visible;
     if (activeType) list = list.filter(c => c.type === activeType);
     if (!query.trim()) return list;
-    const q = query.trim().toLowerCase();
-    return list.filter(c =>
-      c.title_ar?.toLowerCase().includes(q) ||
-      c.title_fr?.toLowerCase().includes(q) ||
-      c.official_number?.toLowerCase().includes(q) ||
-      (Array.isArray(c.keywords) && c.keywords.some((k: string) => k.toLowerCase().includes(q))),
-    );
+    return list.filter(c => matches(`${c.title_ar} ${c.title_fr ?? ''} ${c.official_number ?? ''} ${(c.keywords ?? []).join(' ')}`, query));
   }, [visible, activeType, query]);
 
   const activePalette = activeType
@@ -196,6 +191,12 @@ export default function CodesGrid({
           </button>
         )}
       </div>
+
+      {query.trim() && (
+        <Link to={`/search?q=${encodeURIComponent(query.trim())}`} className="block text-center text-sm text-blue-700 bg-blue-50 rounded-xl py-3">
+          ابحث عن «{query.trim()}» داخل نصوص المواد
+        </Link>
+      )}
 
       {/* ══ Result count ═════════════════════════════════════════════════ */}
       {query && (

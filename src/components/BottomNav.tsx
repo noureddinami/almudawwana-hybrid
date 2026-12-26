@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Scale, Gavel, Download, MoreHorizontal, FilePlus2, Mail, ShieldCheck, X, Info } from 'lucide-react';
-import { SITE_URL } from '../config';
+import { Home, Scale, Gavel, Download, MoreHorizontal, FilePlus2, Mail, ShieldCheck, X, Info, Search } from 'lucide-react';
+
 
 const TABS = [
   { href: '/',              label: 'الرئيسية',  icon: Home     },
@@ -11,8 +11,9 @@ const TABS = [
 ];
 
 const MORE_LINKS = [
-  { href: `${SITE_URL}/request-code`, label: 'طلب إضافة نص قانوني', icon: FilePlus2,   color: 'text-emerald-600', external: true  },
-  { href: `${SITE_URL}/contact`,      label: 'تواصل معنا',          icon: Mail,        color: 'text-blue-600',    external: true  },
+  { href: '/search',                  label: 'البحث',               icon: Search,      color: 'text-blue-600',    external: false },
+  { href: '/request-code',            label: 'طلب إضافة نص قانوني', icon: FilePlus2,   color: 'text-emerald-600', external: false },
+  { href: '/contact',                 label: 'تواصل معنا',          icon: Mail,        color: 'text-blue-600',    external: false },
   { href: '/privacy',                 label: 'سياسة الخصوصية',      icon: ShieldCheck, color: 'text-slate-600',   external: false },
   { href: '/about',                   label: 'حول المدوّنة',          icon: Info,        color: 'text-blue-600',    external: false },
 ];

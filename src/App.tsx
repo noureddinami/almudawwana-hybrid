@@ -14,6 +14,9 @@ import DecisionPage from './pages/Decision';
 import Saved from './pages/Saved';
 import About from './pages/About';
 import Privacy from './pages/Privacy';
+import Search from './pages/Search';
+import Contact from './pages/Contact';
+import RequestCode from './pages/RequestCode';
 import { syncIfDue } from './data/sync';
 
 export default function App() {
@@ -41,6 +44,9 @@ export default function App() {
           <Route path="/codes/:slug/:articleSlug" element={<ArticlePage />} />
           <Route path="/jurisprudence" element={<Jurisprudence />} />
           <Route path="/jurisprudence/:id" element={<DecisionPage />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/request-code" element={<RequestCode />} />
           <Route path="/saved" element={<Saved />} />
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<Privacy />} />

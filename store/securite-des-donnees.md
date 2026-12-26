@@ -9,7 +9,8 @@
 |---|---|---|---|---|
 | Messages > Autres contenus générés par l'utilisateur | commentaires, signalements, pseudonyme | non | oui | fonctionnement |
 | Identifiants de l'appareil ou autres | identifiant aléatoire envoyé avec un commentaire | non | oui | prévention des abus |
-| Activité dans l'application > Historique des recherches | mots cherchés dans la jurisprudence, non conservés par l'application côté serveur à notre connaissance | non | oui | fonctionnement |
+| Informations personnelles > Nom et adresse e-mail | saisis dans Contact ou Demande de texte, conservés pour répondre | non | oui | fonctionnement, communication |
+| Activité dans l'application > Historique des recherches | mots cherchés (articles et jurisprudence), non conservés par l'application côté serveur à notre connaissance | non | oui | fonctionnement |
 
 - Publicités : **non**. Public visé : 18 ans et plus (ou 13+). Application gouvernementale : **non**.
 - Contenu généré par les utilisateurs : **oui**, modéré avant publication.

@@ -1,5 +1,6 @@
 import { CACHE_LIMIT_BYTES } from '../config';
 import { extractKeywords, scoreText } from '../lib/arabic-search';
+import { matches } from '../lib/search-text';
 import type { Decision } from '../lib/jurisprudence-types';
 import { getDb, type Statement } from './db';
 import { supabaseSelect } from './remote';
@@ -128,6 +129,15 @@ export async function getSaved() {
   const [cache] = await db.all<{ n: number; bytes: number }>(
     'SELECT COUNT(*) AS n, COALESCE(SUM(2 * LENGTH(subject)), 0) AS bytes FROM jurisprudence WHERE pinned = 0');
   return { codes, decisions, cachedDecisions: cache };
+}
+
+/** Recherche hors ligne : uniquement dans les articles déjà téléchargés. */
+export async function searchCachedArticles(query: string, codeId = '', byNumber = false) {
+  const rows = await (await getDb()).all<any>(
+    `SELECT a.id, a.number, a.content_ar, c.slug, c.title_ar FROM articles a JOIN codes c ON c.id = a.code_id
+     WHERE a.content_ar IS NOT NULL ${codeId ? 'AND a.code_id = ?' : ''} ORDER BY c.slug, a.number_int`, codeId ? [codeId] : []);
+  return rows.filter((r) => (byNumber ? r.number === query || r.number.startsWith(`${query}-`) || r.number.startsWith(`${query}.`) : matches(r.content_ar, query))).slice(0, 50)
+    .map((r) => ({ id: r.id, number: r.number, content_ar: r.content_ar, code: { slug: r.slug, title_ar: r.title_ar } }));
 }
 
 // ── Jurisprudence ──────────────────────────────────────────────────────────

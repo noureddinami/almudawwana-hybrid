@@ -24,7 +24,7 @@ export default function Home() {
         <p className="text-blue-200 text-sm max-w-2xl mx-auto leading-relaxed">
           ابحث وتصفّح أكثر من <span className="font-bold text-white text-base">{totalArticles.toLocaleString('en')}</span> مادة قانونية وآلاف القرارات القضائية — مجاناً
         </p>
-        <Link to="/codes" className="mt-6 max-w-xl mx-auto flex items-center gap-3 px-4 py-3.5 bg-white/10 border border-white/25 rounded-2xl text-right text-blue-100">
+        <Link to="/search" className="mt-6 max-w-xl mx-auto flex items-center gap-3 px-4 py-3.5 bg-white/10 border border-white/25 rounded-2xl text-right text-blue-100">
           <Search className="w-5 h-5 text-blue-200 shrink-0" />
           <span className="text-sm flex-1">ابحث في القوانين المغربية...</span>
           <span className="text-xs bg-white/20 px-2 py-1 rounded-lg">ابحث الآن</span>

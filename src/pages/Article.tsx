@@ -55,6 +55,10 @@ export default function ArticlePage() {
           <div className="px-4 sm:px-0 pb-6">
             <Disclaimer />
             <Comments articleId={article.id} />
+            <div className="flex items-center justify-between mt-6 text-sm text-slate-500">
+              <Link to={`/codes/${code.slug}`}>العودة إلى {code.title_ar}</Link>
+              <Link to={`/search?code=${code.id}`} className="shrink-0">بحث في القوانين ←</Link>
+            </div>
           </div>
         </>
       )}
