@@ -25,7 +25,7 @@ Tant que rien n'est publié, l'application garde ses données locales. Jurisprud
 
 ## Écarts avec le prompt
 - Texte des articles lu sur Supabase (clé anon publique) : l'API v1 ne filtre pas par code.
-- Ni connexion ni notifications. Recherche, contact, demande de texte, signalement et commentaires (anonymes, modérés) se font dans l’application.
+- Ni connexion ni notifications. Recherche, contact, demande de texte, signalement d’article se font dans l’application.
 - Accueil et « À propos » sont des versions réduites de ceux du site.
 
 ## À faire avant la publication

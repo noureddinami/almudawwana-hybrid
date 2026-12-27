@@ -3,7 +3,6 @@ import { ChevronLeft } from 'lucide-react';
 import * as repo from '../data/repo';
 import { useAsync, Loading, Unavailable, Disclaimer } from '../components/ui';
 import ArticleReader from '../components/ArticleReader';
-import Comments from '../components/Comments';
 import { decodeSlug } from '../lib/slug';
 
 const STATUS: Record<string, { label: string; cls: string }> = {
@@ -54,7 +53,6 @@ export default function ArticlePage() {
             statusMeta={STATUS[article.status] ?? { label: 'للاطلاع', cls: 'text-slate-600 border-slate-200' }} prev={prev} next={next} />
           <div className="px-4 sm:px-0 pb-6">
             <Disclaimer />
-            <Comments articleId={article.id} />
             <div className="flex items-center justify-between mt-6 text-sm text-slate-500">
               <Link to={`/codes/${code.slug}`}>العودة إلى {code.title_ar}</Link>
               <Link to={`/search?code=${code.id}`} className="shrink-0">بحث في القوانين ←</Link>

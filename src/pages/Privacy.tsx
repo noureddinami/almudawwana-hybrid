@@ -10,8 +10,7 @@ export default function Privacy() {
       <p>لا يتطلب التطبيق إنشاء حساب ولا يطلب رقم هاتفك أو موقعك أو جهات اتصالك. لا يُطلب اسمك وبريدك إلا إذا اخترت مراسلتنا أو طلب إضافة نص.</p>
       <h2 className={h}>2. البيانات التي قد تُرسل</h2>
       <ul className="list-disc pe-6">
-        <li>التعليقات والبلاغات التي ترسلها طوعاً (النص، الاسم المستعار إن أدخلته، سبب البلاغ)، وتُراجَع قبل النشر.</li>
-        <li>معرّف تثبيت عشوائي مجهول يُرفق بالتعليقات للحد من الإساءة.</li>
+        <li>البلاغات التي ترسلها طوعاً عن المواد (سبب البلاغ والوصف).</li>
         <li>الاسم والبريد الإلكتروني ومحتوى الرسالة أو الطلب عند استعمال «تواصل معنا» أو «طلب إضافة نص قانوني»، للرد عليك.</li>
         <li>كلمات البحث في المواد وفي الاجتهاد القضائي تُرسل إلى الخادم لإرجاع النتائج.</li>
         <li>سجلات تقنية لدى مزوّدي الخدمة (عنوان IP، وقت الطلب) لأغراض الأمان.</li>
@@ -27,7 +26,7 @@ export default function Privacy() {
       <p>المحتوى للاطلاع فقط ولا يغني عن النسخة الرسمية بالجريدة الرسمية (sgg.gov.ma). التطبيق مستقل وغير تابع لأي جهة حكومية.</p>
       <section dir="ltr" lang="fr" className="text-left mt-8 border-t pt-6">
         <h2 className="text-lg font-bold">Résumé en français</h2>
-        <p>Application sans compte, sans publicité et sans outil d’analyse. Seuls sont envoyés : les commentaires et signalements volontaires (avec un identifiant d’installation aléatoire), le nom, l’e-mail et le message saisis dans « Contact » ou « Demande de texte », les mots recherchés (articles et jurisprudence), et les journaux techniques des hébergeurs (Vercel, Supabase, GitHub). Contact : {CONTACT}. Application indépendante, non affiliée à une administration.</p>
+        <p>Application sans compte, sans publicité et sans outil d’analyse. Seuls sont envoyés : les signalements volontaires d’articles, le nom, l’e-mail et le message saisis dans « Contact » ou « Demande de texte », les mots recherchés (articles et jurisprudence), et les journaux techniques des hébergeurs (Vercel, Supabase, GitHub). Contact : {CONTACT}. Application indépendante, non affiliée à une administration.</p>
       </section>
     </div>
   );

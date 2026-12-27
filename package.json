@@ -20,6 +20,7 @@
     "@capacitor/network": "^7.0.4",
     "@capacitor/preferences": "^7.0.4",
     "@capacitor/share": "^7.0.4",
+    "@capawesome/capacitor-app-update": "^7.2.0",
     "@fontsource/amiri": "^6.0.0",
     "@fontsource/noto-naskh-arabic": "^6.0.0",
     "@fontsource/reem-kufi": "^6.0.0",

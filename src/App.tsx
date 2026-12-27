@@ -5,6 +5,7 @@ import { Capacitor } from '@capacitor/core';
 import Navbar from './components/Navbar';
 import BottomNav from './components/BottomNav';
 import Footer from './components/Footer';
+import UpdateGate from './components/UpdateGate';
 import Home from './pages/Home';
 import Codes from './pages/Codes';
 import CodePage from './pages/Code';
@@ -35,6 +36,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col pt-[env(safe-area-inset-top,0px)]">
+      <UpdateGate />
       <Navbar />
       <main className="flex-1" key={dataVersion}>
         <Routes>
